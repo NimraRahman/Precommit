@@ -65,27 +65,6 @@ Machine-readable metrics and experiment summaries are in [Results/](Results/READ
 
 The repository is organised into three main project folders:
 
-```text
-.
-├── Codes/
-│   ├── PRECOMMIT TWIN Baseline T1.ipynb
-│   ├── PRECOMMIT TWIN - Experiments T2.ipynb
-│   └── PRECOMMIT-TWIN T3 FINAL VALIDATION.ipynb
-├── Documents/
-│   ├── code-status.md
-│   ├── dataset-and-protocol.md
-│   ├── limitations-and-future-work.md
-│   ├── literature-comparison.md
-│   ├── methodology.md
-│   ├── reproducibility.md
-│   ├── research-comparison-table.md
-│   └── results.md
-└── Results/
-    ├── experiment_logs/
-    ├── figures/
-    └── tables/
-```
-
 Run the experiments in numerical order: [T1 baseline](<Codes/PRECOMMIT TWIN Baseline T1.ipynb>), [T2 extended experiments](<Codes/PRECOMMIT TWIN - Experiments T2.ipynb>), then [T3 final validation](<Codes/PRECOMMIT-TWIN T3 FINAL VALIDATION.ipynb>). See the [Documents index](Documents/README.md), [reproducibility guide](Documents/reproducibility.md) and [code status](Documents/code-status.md). The Codes folder currently contains the Colab notebooks; standalone Python package modules and tests have not been added.
 
 ## Dataset
@@ -102,11 +81,9 @@ Raw data, extracted arrays and patient-level records are intentionally excluded.
 - Grouping is by assessment folder, not verified patient identity.
 - The retained 27-item score is not the full 33-item FMA-UE.
 - No patient-independent generalisation or longitudinal recovery forecasting has been established.
-- Integrity manipulations are synthetic/counterfactual; real-world attack validation has not been performed.
-- The freshness flag is an oracle simulation, not cryptographic authentication.
-- The virtual state represents movement scores, not anatomical geometry or validated biomechanics.
+- Integrity manipulations are synthetic/counterfactual attacks.
+- The virtual state represents movement scores.
 - Under multi-sensor corruption, accepted state updates can remain contaminated.
-- No prospective clinical evaluation or clinician-in-the-loop validation has been performed.
 
 See [limitations and future work](Documents/limitations-and-future-work.md) before interpreting or extending the results.
 
