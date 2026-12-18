@@ -63,17 +63,38 @@ Machine-readable metrics and experiment summaries are in [results/](results/READ
 
 ## Repository structure
 
-- `notebooks/` — Colab experiment notebooks (T1, T2 and T3).
-- `scripts/` — source exports and supporting utilities.
-- `src/` and `tests/` — small reusable utilities and tests.
-- `configs/` — recorded experiment configurations.
-- `docs/` — methodology, dataset protocol, results, reproducibility and limitations.
-- `results/tables/` — aggregate metrics and literature comparison.
-- `results/experiment_logs/` — recorded run summaries.
-- `results/figures/` — visual summaries.
-- `data/` — dataset acquisition and handling notes only; raw data are not included.
+The repository follows the same research-project layout used by MIRAGE. PRECOMMIT-specific experiment records are kept inside the corresponding project folders.
 
-Run notebooks in numerical order: T1 baseline, T2 extended experiments, then T3 final validation. See [notebooks/README.md](notebooks/README.md), [docs/reproducibility.md](docs/reproducibility.md) and [docs/code-status.md](docs/code-status.md).
+```text
+.
+├── .gitignore
+├── CITATION.cff
+├── LICENSE
+├── README.md
+├── docs/
+│   ├── code-status.md
+│   ├── dataset-and-protocol.md
+│   ├── limitations-and-future-work.md
+│   ├── literature-comparison.md
+│   ├── methodology.md
+│   ├── research-comparison-table.md
+│   └── results.md
+├── notebooks/
+│   ├── PRECOMMIT-TWIN BASELINE.ipynb
+│   ├── PRECOMMIT_TWIN_T2_EXTENDED_EXPERIMENTS.ipynb
+│   └── PRECOMMIT_TWIN_T3_FINAL_VALIDATION.ipynb
+├── results/
+│   ├── experiment_logs/
+│   │   ├── configs/
+│   │   ├── T1_baseline_summary.md
+│   │   ├── T2_extended_summary.md
+│   │   └── T3_final_validation_summary.md
+│   ├── figures/
+│   └── tables/
+└── scripts/
+```
+
+Run the notebooks in numerical order: T1 baseline, T2 extended experiments, then T3 final validation. See [notebooks/README.md](notebooks/README.md), [docs/reproducibility.md](docs/reproducibility.md) and [docs/code-status.md](docs/code-status.md). The notebooks are the current experiment entry points; Python exports have not yet been uploaded to `scripts/`.
 
 ## Dataset
 
@@ -82,7 +103,7 @@ The project uses the public REHAB wearable-sensor dataset:
 - Dataset: [Science Data Bank, DOI 10.57760/sciencedb.37018](https://doi.org/10.57760/sciencedb.37018)
 - Data descriptor: [Nature Scientific Data, DOI 10.1038/s41597-026-07802-2](https://doi.org/10.1038/s41597-026-07802-2)
 
-Raw data, extracted arrays and patient-level records are intentionally excluded. Obtain the data from the provider and follow its access, licence and citation terms. See [data/README.md](data/README.md) and [docs/dataset-and-protocol.md](docs/dataset-and-protocol.md).
+Raw data, extracted arrays and patient-level records are intentionally excluded. Obtain the data from the provider and follow its access, licence and citation terms. See [docs/dataset-and-protocol.md](docs/dataset-and-protocol.md).
 
 ## Important limitations
 
@@ -99,7 +120,7 @@ See [limitations and future work](docs/limitations-and-future-work.md) before in
 
 ## Research comparison
 
-Selected related work is summarised in [docs/research-comparison-table.md](docs/research-comparison-table.md) and `results/tables/research_comparison.csv`. Published metrics come from different cohorts, tasks and validation protocols; they are contextual comparisons, not head-to-head benchmarks.
+See the [literature discussion](docs/literature-comparison.md), [research comparison table](docs/research-comparison-table.md) and machine-readable [comparison CSV](results/tables/research_comparison.csv). Published metrics come from different cohorts, tasks and validation protocols; they are contextual comparisons, not head-to-head benchmarks.
 
 ## Citation
 
