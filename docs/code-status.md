@@ -12,8 +12,10 @@ T2 adds sensor-configuration ablations, a training-fold-selected eight-item pane
 
 T3 contains the focused final assessment comparison, supervised/unsupervised integrity detector comparison and trust-controlled virtual-score-state update analysis. It completed with assessment-folder grouping. Patient-independent validation and recovery forecasting were not established.
 
-## Reusable code and testing
+## Repository code layout
 
-The repository includes a small `src/precommit_twin/` utility package for validation, metrics, state-policy calculations and run manifests, with corresponding tests. These utilities are not yet wired into every original notebook function. The original Colab notebooks remain the experiment reference.
+The T1, T2 and T3 Colab notebooks are the current experiment entry points. The `scripts/` directory is reserved for Python exports and supporting utilities, but those source files have not yet been uploaded. The repository does not currently contain an implemented `src/` package, test suite or continuous-integration workflow.
 
-Any refactoring of notebook logic should be checked against the original functions using identical fixtures, followed by rerunning affected experiments and documenting numerical changes.
+Configuration snapshots are stored under `results/experiment_logs/configs/`. They record experiment settings and scientific safeguards; they do not necessarily parameterise every notebook cell.
+
+Any future extraction or refactoring of notebook logic should be checked against the original functions using identical fixtures, followed by rerunning affected experiments and documenting numerical changes.
