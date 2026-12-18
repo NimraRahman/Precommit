@@ -1,0 +1,12 @@
+study,year,task,population_or_dataset,metric,value,notes,doi_or_url
+PRECOMMIT-TWIN T3,2026,27-item movement classification,"5994 observations; 222 assessment folders",accuracy,0.921227,"Assessment-folder grouped; not patient independent",
+PRECOMMIT-TWIN T3,2026,27-item aggregate score,same as above,R2_S1_PLUS_S5,0.956531,"Score range 0-54; 27 retained items",
+PRECOMMIT-TWIN T3,2026,Counterfactual integrity detection,"paired clean/corrupted test; ~50% positive",ROC_AUC_HistGradientBoosting,0.808397,"Target clean FRR 5%; observed 5.09%",
+Zhou et al.,2025,UE-FMA item scoring,"120 post-stroke patients",item_accuracy,0.9266,"Different protocol; related IMU assessment study",https://doi.org/10.1186/s12984-025-01625-9
+Zhou et al.,2026,Eight selected FMA-UE items,"80 post-stroke patients; 8 of 33 items",total_score_R2,0.95,"Different cohort and score protocol",https://doi.org/10.1016/j.apmr.2025.12.018
+Zhou et al.,2026,Eight selected FMA-UE items,"80 post-stroke patients; 8 of 33 items",total_score_Spearman,0.972,"Different cohort and score protocol",https://doi.org/10.1016/j.apmr.2025.12.018
+Lin et al.,2026,sEMG FMA-UE score regression,"23 subacute stroke participants",RMSE_FMA_UE,6.68,"Different signal modality and evaluation task",https://doi.org/10.1186/s12984-026-02156-7
+Privitera et al.,2026,Post-intervention FMA-UL forecasting,"11 stroke participants; nested LOSO",RMSE,5.45,"Recovery prediction; PRECOMMIT-TWIN recovery run skipped",https://doi.org/10.1186/s12984-025-01796-5
+Alkhammash et al.,2026,IoMT FDIA detection,WUSTL-EHMS-2020,F1,0.943,"Different physiological signal and attack definition",https://doi.org/10.3390/bioengineering13080920
+Hasan et al.,2026,Medical IoT sensor FDIA detection,"PhysioNet/CinC 2012; MIMIC-III; WESAD",sensitivity_gain_pp,7.4,"Gain over strongest Transformer baseline; different datasets",https://doi.org/10.1016/j.csa.2026.100141
+Satamraju et al.,2026,Crossmodal healthcare integrity,"Healthcare multimedia IoT",attacked_F1,0.914,"Crossmodal evidence integrity; not direct comparison",https://doi.org/10.1155/dsn/4232835
