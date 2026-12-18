@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use or build on this research prototype, please cite the PRECOMMIT-TWIN repository and identify the notebook and experiment stage used."
+title: "PRECOMMIT-TWIN: A Human-Centred, Cybersecurity-Aware Digital-Twin Prototype for Upper-Limb Stroke Rehabilitation"
+type: software
+authors:
+  - family-names: Rahman
+    given-names: Nimra
+date-released: 2026-12-18
+repository-code: "https://github.com/NimraRahman/Precommit"
+abstract: "A research prototype combining multimodal upper-limb rehabilitation assessment, counterfactual sensor-integrity evaluation and trust-controlled virtual score-state update simulations."
+keywords:
+  - digital twin
+  - human-centred AI
+  - stroke rehabilitation
+  - cybersecurity
+  - sensor integrity
+  - multimodal learning
