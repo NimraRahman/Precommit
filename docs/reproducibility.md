@@ -1,67 +1,38 @@
-# Reproducibility
+# Reproducibility guide
 
-## 1. Source notebooks
+## Recommended execution order
 
-I preserve the experiment sequence in three Colab notebooks:
+1. Obtain the REHAB dataset from Science Data Bank and review provider terms.
+2. Open the T1 Colab notebook and run the baseline pipeline.
+3. Run T2 for sensor ablations, counterfactual integrity and virtual-state policy experiments.
+4. Run T3 for the focused final validation.
+5. Preserve the console output, environment details, configuration and code revision for each run.
 
-1. `notebooks/PRECOMMIT_TWIN_T1_BASELINE.ipynb`
-2. `notebooks/PRECOMMIT_TWIN_T2_EXTENDED_EXPERIMENTS.ipynb`
-3. `notebooks/PRECOMMIT_TWIN_T3_FINAL_VALIDATION.ipynb`
+See `notebooks/README.md` for notebook names and `configs/` for recorded experiment settings.
 
-Each notebook has one main code cell. The corresponding `.py` file in `scripts/` is a source export of that code cell. These scripts retain the notebook's Google Colab and Google Drive assumptions.
+## Environment and execution
 
-## 2. Repository copies
+The primary experiment entry points were developed for Google Colab and Google Drive. They retain Colab-specific data acquisition and execution assumptions. The scripts are source exports for inspection and are not claimed to be independently validated outside Colab.
 
-The notebooks in this repository have their saved execution outputs cleared to reduce repository size and avoid duplicating large inline figures or console data. The code cells are preserved. The reported metrics are separately stored in `results/tables/`, summarized in `results/experiment_logs/`, and documented in `docs/results.md`.
+The recorded runs used five-fold StratifiedGroupKFold grouped by assessment folder. Do not change the grouping or preprocessing and then report the resulting metrics as an exact reproduction.
 
-The original uploaded Colab files and their saved outputs should be preserved separately by the researcher.
+## Data paths
 
-## 3. Environment
+The notebooks expect the downloaded archive under the user's Google Drive project data directory. Local paths may need to be adjusted for a different Colab account. Do not commit the archive or extracted sensor arrays.
 
-The experiments were developed in Google Colab with Python 3 and the libraries listed in `requirements.txt`. The baseline notebook uses PyTorch for the deep model comparisons; the later focused T2/T3 experiments primarily use scikit-learn.
+## Reproducibility records
 
-The exact environment is not pinned to a full lockfile. Colab package versions can change over time, so a future strict reproduction should record the runtime version and installed package versions at execution time.
+For every new run, record:
+- notebook and Git commit;
+- dataset DOI/version and archive checksum;
+- Python and package versions;
+- random seeds and configuration;
+- fold assignments and grouping variable;
+- skipped/failed experiments and reasons;
+- aggregate metrics and confidence-interval procedure.
 
-## 4. Data
+The configuration JSON files are records of the reported experiment settings; they do not necessarily parameterise every notebook cell.
 
-Obtain the REHAB dataset directly from Science Data Bank and follow its terms. The notebooks expect the archive at:
+## Integrity and privacy
 
-`MyDrive/Precommit-rehab_test1_new/data/REHAB.rar`
-
-The notebooks use official RARLAB UnRAR for extraction and validate the processed assessment file grid. Raw data are not included in this repository.
-
-## 5. Randomness and folds
-
-The documented seed is `20261218`; the final validation uses five outer folds. The grouping is by assessment folder ID, not patient. Do not describe this as patient-independent validation.
-
-The detector threshold is calibrated on a validation partition targeting a 5% clean false-rejection rate. The final observed clean FRR is close to, but not exactly, 5%.
-
-## 6. Expected outputs
-
-The notebooks create CSV summaries, fold-level metrics, plots, run configuration files and optional fitted models in Google Drive. This repository retains summary result tables and vector figures, not raw sensor arrays or trained model binaries.
-
-## 7. Reproducibility checklist
-
-- [ ] Record the dataset download date/revision and verify the archive.
-- [ ] Record Python, NumPy, pandas, SciPy, scikit-learn, PyTorch and joblib versions.
-- [ ] Preserve the seed and fold assignment audit.
-- [ ] Confirm the assessment label matrix has shape `(222, 27)`.
-- [ ] Confirm all 17,982 processed assessment sensor files pass validation.
-- [ ] Record whether a source-verified patient/visit manifest was supplied.
-- [ ] Retain the output CSV files, run summary and plots.
-- [ ] Keep synthetic corruption results clearly separated from real-world attack evidence.
-
-
-## 8. Configuration, manifests, and logs
-
-Experiment-specific JSON configurations are stored in `configs/`. They document the principal settings recorded in the corresponding source scripts; they are descriptive run specifications and do not currently parameterise every line of the Colab notebooks. Create an environment/configuration snapshot before or after a run with:
-
-```bash
-python scripts/create_run_manifest.py --config configs/t3_final_validation.json --output results/experiment_logs/t3_run_manifest.json
-```
-
-The manifest records the config SHA-256, Python/platform information, and installed package versions. It does not contain patient information or raw sensor data. Use `scripts/run_with_log.py` to preserve stdout/stderr for command-line experiments. Colab cell outputs or runtime logs should be exported separately and checked before public release.
-
-## 9. Repository checks
-
-Run `python -m pytest`, `python scripts/validate_repository.py`, and `python -m compileall -q scripts src`. GitHub Actions runs these checks on pull requests and pushes to the configured branches. Passing these checks verifies repository integrity and the isolated helper utilities only; it does not rerun T1/T2/T3 training or verify clinical claims.
+Never include participant identifiers, raw patient records, access tokens, credentials or private dataset files in logs or commits. Check generated files before publishing them. Do not treat packaging checks or CI tests as a new research experiment.
