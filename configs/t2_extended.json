@@ -1,0 +1,21 @@
+{
+  "experiment": "T2_extended",
+  "seed": 20261218,
+  "outer_folds": 5,
+  "extra_trees_estimators": 140,
+  "min_samples_leaf": 2,
+  "target_clean_false_rejection_rates": [0.01, 0.05, 0.10],
+  "twin_alpha": 0.35,
+  "repeated_update_steps": 10,
+  "save_fold_models": true,
+  "patient_grouped_validation": "conditional_on_verified_patient_visit_manifest",
+  "longitudinal_forecasting": "conditional_on_verified_patient_visit_manifest",
+  "exercise_transfer": "skipped_due_to_exercise_file_integrity_failure",
+  "source_notebook": "notebooks/PRECOMMIT_TWIN_T2_EXTENDED_EXPERIMENTS.ipynb",
+  "source_script": "scripts/precommit_twin_t2_extended.py",
+  "notes": [
+    "The eight-item panel is selected within each training fold; it is not a replication of the separate 2026 Zhou panel.",
+    "Assessment and exercise labels represent different tasks and are not interchangeable.",
+    "No patient IDs are inferred from assessment folder numbers."
+  ]
+}

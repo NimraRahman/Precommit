@@ -1,0 +1,24 @@
+{
+  "experiment": "T3_final_validation",
+  "seed": 20261218,
+  "outer_folds": 5,
+  "extra_trees_estimators": 120,
+  "target_clean_false_rejection_rate": 0.05,
+  "twin_alpha": 0.35,
+  "grouping": "assessment_folder_only",
+  "assessment_observations": 5994,
+  "assessment_folders": 222,
+  "retained_assessment_items": 27,
+  "score_classes": [0, 1, 2],
+  "aggregate_score_min": 0,
+  "aggregate_score_max": 54,
+  "detectors": ["HistGradientBoosting", "ExtraTrees", "IsolationForest"],
+  "freshness_semantics": "stale_true_means_reject; oracle_replay_flag_only",
+  "source_notebook": "notebooks/PRECOMMIT_TWIN_T3_FINAL_VALIDATION.ipynb",
+  "source_script": "scripts/precommit_twin_t3_final_validation.py",
+  "notes": [
+    "Assessment-folder grouping is not patient-independent validation.",
+    "The freshness flag is an oracle simulation, not cryptographic authentication.",
+    "Accepted-update contamination persists under multi-sensor corruption."
+  ]
+}
