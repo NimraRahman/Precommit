@@ -1,90 +1,47 @@
-# Results
+# Results and interpretation
 
-## 1. Reporting principles
+This document summarises the recorded T1, T2 and T3 notebook runs. Packaging and documentation work did not retrain models.
 
-I report the results of each experiment separately because item classification, aggregate-score estimation, integrity detection and virtual-state updates are different tasks. I do not calculate one combined PRECOMMIT-TWIN accuracy.
+## T1 baseline
 
-The latest completed run is T3 — Final Validation. It used five assessment-folder-grouped folds over 5,994 movement observations. It is not patient-independent validation.
+Movement-specific Extra Trees: accuracy 0.925592, balanced accuracy 0.912182, macro-F1 0.912513, QWK 0.942512 and ordinal MAE 0.076410. Early-fusion Extra Trees accuracy was 0.912579. Deep-model macro-F1: modality GAT 0.764730, BiGRU 0.729319 and CNN 0.722034. Evaluation was grouped by assessment folder, not patient.
 
-## 2. T1 baseline
+## T2 extended
 
-The first completed baseline run reported:
+Movement-specific Extra Trees: accuracy 0.919753, balanced accuracy 0.906065, macro-F1 0.906176 and QWK 0.937039. Aggregate 27-item score regression: R² 0.941853, RMSE 4.411994, MAE 3.959507 and Spearman 0.993521.
+
+S1+S5 regression: R² 0.955993, RMSE 3.838253 and MAE 3.150704. A training-fold-selected eight-item panel reached accuracy 0.920608 and panel-score R² 0.956764 on a 0–16 scale; this is not an external fixed-panel replication.
+
+Counterfactual detector: ROC-AUC 0.809604, AP 0.849109, clean FRR 0.051644, fault recall 0.654153 and cyber-manipulation recall 0.464972. Exercise transfer was skipped after a file-integrity failure.
+
+## T3 final validation
+
+Five-fold assessment-folder-grouped evaluation over 5,994 observations and 222 folders.
 
 | Model | Accuracy | Balanced accuracy | Macro-F1 | QWK | Ordinal MAE |
 |---|---:|---:|---:|---:|---:|
-| Movement-specific Extra Trees | 0.9256 | 0.9122 | 0.9125 | 0.9425 | 0.0764 |
-| Early-fusion Extra Trees | 0.9126 | 0.8982 | 0.8988 | 0.9261 | 0.0928 |
-| Early-fusion Random Forest | 0.9112 | 0.8975 | 0.8978 | 0.9267 | 0.0933 |
-| Multimodal GAT model | 0.7930 | 0.7645 | 0.7647 | 0.8204 | 0.2199 |
-| Multimodal BiGRU | 0.7664 | 0.7327 | 0.7293 | 0.8137 | 0.2462 |
-| Multimodal CNN | 0.7534 | 0.7219 | 0.7220 | 0.8019 | 0.2544 |
+| Movement-specific Extra Trees | 0.921227 | 0.907697 | 0.907772 | 0.937905 | 0.081440 |
+| S1+S5 | 0.908717 | 0.894738 | 0.894995 | 0.922655 | 0.096786 |
+| All three sensors | 0.902566 | 0.887259 | 0.887611 | 0.917781 | 0.103266 |
 
-In this run, the movement-specific classical model outperformed the tested deep models. This is a result of this particular dataset split and implementation, not a general claim that tree ensembles are better than deep learning.
+Aggregate 27-item score regression:
 
-## 3. T2 extended assessment and sensor ablations
+| Model | R² | RMSE | MAE | Spearman |
+|---|---:|---:|---:|---:|
+| Movement-specific Extra Trees | 0.941448 | 4.401286 | 3.964479 | 0.990881 |
+| S1+S5 | 0.956531 | 3.793272 | 3.115341 | 0.989714 |
+| All three sensors | 0.947431 | 4.166367 | 3.498844 | 0.988630 |
 
-| Model | Accuracy | Balanced accuracy | Macro-F1 | QWK | Total-score R² | Total-score RMSE | Total-score MAE |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Movement-specific Extra Trees | 0.9198 | 0.9061 | 0.9062 | 0.9370 | 0.9419 | 4.4120 | 3.9595 |
-| S1 + S5 | 0.9032 | 0.8885 | 0.8887 | 0.9201 | 0.9560 | 3.8383 | 3.1507 |
-| All three sensors | 0.9022 | 0.8871 | 0.8875 | 0.9166 | 0.9469 | 4.2164 | 3.5290 |
+The best item classifier and best aggregate-score regressor differ. Three-sensor fusion did not outperform S1+S5 in these experiments.
 
-T2's training-fold-selected eight-item panel reported accuracy 0.9206, balanced accuracy 0.9182, macro-F1 0.9181 and QWK 0.9357. Its panel sum was on a 0–16 scale, with RMSE 1.1944, MAE 0.9542 and R² 0.9568. This is not an exact replication of the separate 2026 Zhou study's chosen eight items.
+## Integrity detection
 
-## 4. T3 final assessment results
+At a target clean FRR of 5%, HistGradientBoosting achieved ROC-AUC 0.808397, AP 0.845049, observed clean FRR 0.050905, cyber-manipulation recall 0.462644, false-acceptance rate 0.537356, F1 0.678889 and MCC 0.536043. A substantial fraction of generated manipulations remained undetected.
 
-### Item-level classification
+## Virtual-score-state update simulation
 
-| Model | Accuracy | 95% fold interval | Balanced accuracy | Macro-F1 | 95% fold interval | QWK | Ordinal MAE |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Movement-specific Extra Trees | 0.9212 | 0.9109–0.9316 | 0.9077 | 0.9078 | 0.9016–0.9140 | 0.9379 | 0.0814 |
-| S1 + S5 | 0.9087 | 0.8904–0.9270 | 0.8947 | 0.8950 | 0.8790–0.9109 | 0.9227 | 0.0968 |
-| All three sensors | 0.9026 | 0.8874–0.9177 | 0.8873 | 0.8876 | 0.8767–0.8985 | 0.9178 | 0.1033 |
+Combined trust 2-of-3 coverage was 0.933187 (clean), 0.741635 (one corrupted sensor), 0.424785 (two corrupted) and 0.208182 (three corrupted). Accepted-update contamination in corrupted scenarios was 0.446786, 1.0 and 1.0. Thus the policy does not guarantee safe updates, particularly under multi-sensor corruption.
 
-### 27-item aggregate score estimation
+## Statistical and clinical caveats
 
-| Model | R² | 95% fold interval for R² | RMSE | MAE | Spearman |
-|---|---:|---:|---:|---:|---:|
-| Movement-specific Extra Trees | 0.9414 | 0.9335–0.9494 | 4.4013 | 3.9645 | 0.9909 |
-| S1 + S5 | **0.9565** | 0.9507–0.9624 | **3.7933** | **3.1153** | 0.9897 |
-| All three sensors | 0.9474 | 0.9373–0.9576 | 4.1664 | 3.4988 | 0.9886 |
-
-The fold intervals are t-intervals calculated over five fold-level metric values. They are not patient-level confidence intervals.
-
-## 5. T3 integrity detector comparison
-
-The threshold was calibrated to target a 5% clean false-rejection rate. The test set used approximately matched numbers of clean and corrupted observations.
-
-| Detector | ROC-AUC | Average precision | Observed clean FRR | Cyber-attack recall | Cyber-attack false acceptance | Corruption F1 | MCC |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| HistGradientBoosting | 0.8084 | 0.8450 | 0.0509 | 0.4626 | 0.5374 | 0.6789 | 0.5360 |
-| Extra Trees | 0.7218 | 0.7759 | 0.0507 | 0.4543 | 0.5457 | 0.5465 | 0.4138 |
-| Isolation Forest | 0.5691 | 0.5560 | 0.0501 | 0.0914 | 0.9086 | 0.1337 | 0.0523 |
-
-The binary test's average-precision baseline is approximately 0.50 because clean and corrupted observations are paired. AP values should not be compared with different-prevalence datasets without qualification.
-
-## 6. T3 virtual-score-state updates
-
-| Scenario | Policy | Update coverage | Accepted updates contaminated | Mean absolute state shift from clean |
-|---|---|---:|---:|---:|
-| Clean | No gate | 1.0000 | 0.0000 | 0.0000 |
-| Clean | Combined trust 1-of-3 | 0.9972 | 0.0000 | 0.0000 |
-| Clean | Combined trust 2-of-3 | 0.9332 | 0.0000 | 0.0000 |
-| One sensor corrupted | No gate | 1.0000 | 1.0000 | 0.0210 |
-| One sensor corrupted | Combined trust 2-of-3 | 0.7416 | 0.4468 | 0.0506 |
-| Two sensors corrupted | No gate | 1.0000 | 1.0000 | 0.0342 |
-| Two sensors corrupted | Combined trust 2-of-3 | 0.4248 | 1.0000 | 0.0809 |
-| Three sensors corrupted | No gate | 1.0000 | 1.0000 | 0.0489 |
-| Three sensors corrupted | Combined trust 2-of-3 | 0.2082 | 1.0000 | 0.1012 |
-
-The combined gate lowers coverage. It reduces accepted-update contamination in the one-sensor-corrupted case, but all accepted updates remain contaminated in the two- and three-sensor-corrupted scenarios. State shift is also higher for the combined gate than for no gate in those scenarios. This is a limitation, not evidence that the current gate improves virtual-state accuracy.
-
-## 7. Skipped experiments
-
-- Patient-independent validation and patient-specific calibration: skipped because no verified participant crosswalk was available.
-- Baseline-to-discharge recovery prediction: skipped for the same reason.
-- Exercise movement recognition and assessment-to-training transfer: skipped because an exercise file failed strict validation. The file was not repaired automatically.
-
-## 8. Machine-readable tables
-
-The summary tables are under `results/tables/`. Experiment-stage console summaries are under `results/experiment_logs/`. The notebooks retain the executable experiment source; outputs are cleared in their repository copies.
+Fold confidence intervals describe fold variation, not patient-level uncertainty. Comparisons with external studies involve different datasets, cohorts, outcomes and validation protocols and are not head-to-head benchmarks. No patient-independent validation, prospective clinical evaluation or longitudinal recovery result is established.
