@@ -63,36 +63,7 @@ Machine-readable metrics and experiment summaries are in [results/](results/READ
 
 ## Repository structure
 
-The repository follows the same research-project layout used by MIRAGE. PRECOMMIT-specific experiment records are kept inside the corresponding project folders.
-
-```text
-.
-├── .gitignore
-├── CITATION.cff
-├── LICENSE
-├── README.md
-├── docs/
-│   ├── code-status.md
-│   ├── dataset-and-protocol.md
-│   ├── limitations-and-future-work.md
-│   ├── literature-comparison.md
-│   ├── methodology.md
-│   ├── research-comparison-table.md
-│   └── results.md
-├── notebooks/
-│   ├── PRECOMMIT-TWIN BASELINE.ipynb
-│   ├── PRECOMMIT_TWIN_T2_EXTENDED_EXPERIMENTS.ipynb
-│   └── PRECOMMIT_TWIN_T3_FINAL_VALIDATION.ipynb
-├── results/
-│   ├── experiment_logs/
-│   │   ├── configs/
-│   │   ├── T1_baseline_summary.md
-│   │   ├── T2_extended_summary.md
-│   │   └── T3_final_validation_summary.md
-│   ├── figures/
-│   └── tables/
-└── scripts/
-```
+The repository follows the PRECOMMIT-specific experiment records are kept inside the corresponding project folders.
 
 Run the notebooks in numerical order: T1 baseline, T2 extended experiments, then T3 final validation. See [notebooks/README.md](notebooks/README.md), [docs/reproducibility.md](docs/reproducibility.md) and [docs/code-status.md](docs/code-status.md). The notebooks are the current experiment entry points; Python exports have not yet been uploaded to `scripts/`.
 
@@ -110,9 +81,9 @@ Raw data, extracted arrays and patient-level records are intentionally excluded.
 - Grouping is by assessment folder, not verified patient identity.
 - The retained 27-item score is not the full 33-item FMA-UE.
 - No patient-independent generalisation or longitudinal recovery forecasting has been established.
-- Integrity manipulations are synthetic/counterfactual; real-world attack validation has not been performed.
+- Integrity manipulations are synthetic/counterfactual attacks.
 - The freshness flag is an oracle simulation, not cryptographic authentication.
-- The virtual state represents movement scores, not anatomical geometry or validated biomechanics.
+- The virtual state represents movement scores.
 - Under multi-sensor corruption, accepted state updates can remain contaminated.
 - No prospective clinical evaluation or clinician-in-the-loop validation has been performed.
 
