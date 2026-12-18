@@ -1,32 +1,19 @@
-# Research comparison table
+# Related-work comparison
 
-## How to read this comparison
+The table below is contextual literature positioning, not a head-to-head benchmark. Cohorts, modalities, outcomes, label definitions and validation protocols differ.
 
-The papers below study related, but not identical, tasks. Different cohorts, sensor configurations, score ranges, labels, positive prevalence and validation protocols prevent direct leaderboard comparisons. I use the papers to position PRECOMMIT-TWIN and identify methodological gaps, not to claim that its results outperform published clinical or cybersecurity models.
+| Study | Task / cohort | Reported result | Relevance and caveat |
+|---|---|---|---|
+| Zhou et al. (2025) | IMU-based upper-extremity FMA item scoring; 120 post-stroke participants | Item accuracy 92.66% | Related wearable assessment; protocol differs from the present 27-item subset. DOI: https://doi.org/10.1186/s12984-025-01625-9 |
+| Zhou et al. (2026) | Eight selected FMA-UE items; 80 post-stroke participants | Total-score R² 0.950; Spearman 0.972 | Different cohort and score protocol; not a direct comparator. DOI: https://doi.org/10.1016/j.apmr.2025.12.018 |
+| Lin et al. (2026) | sEMG-based FMA-UE score regression; 23 participants | RMSE 6.68 | Different modality and outcome. DOI: https://doi.org/10.1186/s12984-026-02156-7 |
+| Privitera et al. (2026) | Post-intervention FMA-UL forecasting; 11 stroke participants, nested LOSO | RMSE 5.45 | Recovery forecasting, whereas this project's longitudinal experiment was skipped. DOI: https://doi.org/10.1186/s12984-025-01796-5 |
+| Alkhammash et al. (2026) | IoMT false-data-injection detection; WUSTL-EHMS-2020 | F1 0.943 | Different physiological dataset and attack definition. DOI: https://doi.org/10.3390/bioengineering13080920 |
+| Hasan et al. (2026) | Medical IoT sensor false-data-injection detection | Sensitivity gain 7.4 percentage points | Different datasets and Transformer baseline. DOI: https://doi.org/10.1016/j.csa.2026.100141 |
+| Satamraju et al. (2026) | Cross-modal healthcare integrity | Attacked F1 0.914 | Different healthcare multimedia task. DOI: https://doi.org/10.1155/dsn/4232835 |
 
-| Study | Year / publication | Task, data and evaluation | Published metric(s) | Relevance and comparability |
-|---|---|---|---|---|
-| **PRECOMMIT-TWIN T3 (this project)** | 2026, research prototype | 5,994 observations; 222 assessment folders; 27 retained items; five-fold assessment-folder grouping | Movement-specific Extra Trees: accuracy 0.9212, macro-F1 0.9078, QWK 0.9379. S1+S5 aggregate 27-item score: R² 0.9565, RMSE 3.7933. HistGradientBoosting integrity detector: ROC-AUC 0.8084, AP 0.8450 at ~5% clean FRR. | AP uses matched clean/corrupted pairs (~50% positive prevalence). Not patient-independent; 27-item sum is 0–54, not full FMA-UE. |
-| Zhou et al. — IMU-based precision UE-FMA assessment | 2025, *Journal of NeuroEngineering and Rehabilitation* | IMU signals collected from 120 post-stroke patients; GRU item scoring and aggregate FMA-UE prediction | Item accuracy 92.66%; total-score R² 0.9838; RMSE 2.4016; Spearman 0.9709 for Brunnstrom-stage predictions | Closely related wearable rehabilitation-assessment work. Cohort/protocol and the score construction are not guaranteed identical to this project. |
-| Zhou et al. — fine-grained upper-extremity assessment | 2026, *Archives of Physical Medicine and Rehabilitation* | 80 post-stroke patients; 8 selected items from the 33-item FMA-UE | Total-score R² 0.950; Spearman 0.972 | Useful reduced-item assessment comparator. The T2 panel was selected within each training fold and is not the same eight-item panel. |
-| Lin et al. — sEMG FMA-UE classification and prediction | 2026, *Journal of NeuroEngineering and Rehabilitation* | 23 subacute stroke participants; wrist/hand tasks; leave-one-subject-out evaluation | FMA-UE regression RMSE 6.68; the two-task Wrist Extension + Pincer Grasp protocol reported the strongest classification result | Different sensor modality and binary/task classification objective; not a direct accuracy comparison. |
-| Privitera et al. — kinematic + sEMG recovery forecast | 2026, *Journal of NeuroEngineering and Rehabilitation* | 11 stroke participants and 6 healthy controls; robotic reaching, kinematics and sEMG; nested leave-one-subject-out | Post-intervention FMA-UL RMSE 5.45 | Relevant to recovery prediction. PRECOMMIT-TWIN did not execute its longitudinal forecast because patient/visit linkage was unavailable. |
-| Alkhammash et al. — patient-specific IoMT FDIA detection with a digital twin | 2026, *Bioengineering* | WUSTL-EHMS-2020 physiological telemetry; patient-specific Graph-GRU digital twin and Kalman innovation features | F1 0.943; false-alarm rate 0.036 | Different patient population, physiological channels and attack definitions. PRECOMMIT-TWIN's counterfactual detector is weaker on these headline metrics and cannot be compared directly. |
-| Hasan et al. — DSTAN-Med | 2026, *Cyber Security and Applications* | PhysioNet/CinC 2012, MIMIC-III Waveform and WESAD; dual-channel temporal/sensor attention and physiological plausibility filter | Sensitivity gains 7.4–8.3 percentage points over a Transformer baseline; plausibility filter precision gains 3.6–4.2 points | Relevant methodological comparator for separating sensor-wise and temporal evidence; different medical signal tasks. |
-| Satamraju et al. — crossmodal physiological integrity | 2026, *Digital Signal Processing* | Healthcare multimedia IoT; crossmodal video, audio and wearable physiological evidence | Attacked F1 0.914; AUROC 0.956; false clinical acceptance 5.6% | Cross-modal admissibility task rather than IMU/glove sensor integrity. |
-| García-Rudolph et al. — stroke rehabilitation digital-twin scoping review | 2026, *Topics in Stroke Rehabilitation* | Scoping review of 16 empirical stroke-rehabilitation digital-twin studies | 15 studies involved 54 participants in total (median 1); 15 of 25 desirable properties had low/very-low adoption | Supports careful reporting of digital-twin scope, patient involvement, scalability and clinical integration. |
+## PRECOMMIT-TWIN context
 
-## References
+T3 reports 0.9212 accuracy for movement-specific classification and R² 0.9565 for S1+S5 aggregate score regression. These should not be ranked against the published values above because the protocols and evaluation units differ. T3 integrity detection ROC-AUC is 0.8084 under generated counterfactual manipulations and should not be directly compared with studies using different attack prevalence, sensor domains or threat models.
 
-1. Weinan Zhou et al. (2025). “Achieving precision assessment of functional clinical scores for upper extremity using IMU-Based wearable devices and deep learning methods.” *Journal of NeuroEngineering and Rehabilitation*. https://doi.org/10.1186/s12984-025-01625-9
-2. Weinan Zhou et al. (2026). “Wearable Sensor-Based Fine-Grained and Comprehensive Upper Extremity Motor Function Assessment for Poststroke Rehabilitation.” *Archives of Physical Medicine and Rehabilitation*. https://doi.org/10.1016/j.apmr.2025.12.018
-3. Lin et al. (2026). “Surface EMG-based classification and prediction of Fugl-Meyer upper extremity scores in subacute stroke.” *Journal of NeuroEngineering and Rehabilitation*. https://doi.org/10.1186/s12984-026-02156-7
-4. Luigi Privitera et al. (2026). “A multimodal machine learning approach to forecast upper limb motor recovery after stroke using kinematic and electromyographic data – A pilot-study.” *Journal of NeuroEngineering and Rehabilitation*. https://doi.org/10.1186/s12984-025-01796-5
-5. Alkhammash et al. (2026). “Patient-Specific Spatio-Temporal False Data Injection Attack Detection for IoMT Using a Graph-GRU Digital Twin and Kalman Innovation Features.” *Bioengineering*. https://doi.org/10.3390/bioengineering13080920
-6. Md Mehedi Hasan, Rafiqul Islam and Md Zakir Hossain (2026). “DSTAN-Med: Dual-channel spatiotemporal attention with physiological plausibility filtering for false data injection attack detection in IoT-based medical devices.” *Cyber Security and Applications*. https://doi.org/10.1016/j.csa.2026.100141
-7. Satamraju et al. (2026). “Physiological Reality Verification for Secure Healthcare Multimedia Internet of Things Using Crossmodal Semantic Integrity Learning.” https://doi.org/10.1155/dsn/4232835
-8. Alejandro García-Rudolph et al. (2026). “Digital twins in stroke rehabilitation: a scoping review of objectives, data sources, mechanisms, outcomes, and desirable properties.” *Topics in Stroke Rehabilitation*. https://doi.org/10.1080/10749357.2025.2584031
-
-## Positioning
-
-The project's modest contribution is the joint investigation of multimodal rehabilitation assessment, counterfactual integrity testing on rehabilitation movement signals and the effect of sensor-trust decisions on a virtual score state. Individual components have precedents in rehabilitation AI, IoMT security and digital-twin research. I therefore avoid claiming that sensor fusion, anomaly detection, physiological plausibility, replay detection or digital twins are new in themselves.
+The literature comparison is intended to identify adjacent research directions and evaluation gaps, not to claim state-of-the-art performance.
