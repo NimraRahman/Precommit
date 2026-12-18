@@ -1,2 +1,110 @@
-# Precommit
-A human-centered, cybersecurity-aware digital twin prototype for upper limb stroke rehabilitation, combining multimodal AI assessment with sensor integrity monitoring and trust controlled virtual patient state updates.
+# PRECOMMIT-TWIN
+
+**A human-centred, cybersecurity-aware digital-twin research prototype for upper-limb stroke rehabilitation.**
+
+PRECOMMIT-TWIN investigates how multimodal wearable-sensor assessment can be combined with sensor-integrity evaluation and trust-controlled updates to a rehabilitation-oriented virtual patient score state.
+
+> **Research status:** offline research prototype. The current implementation is a virtual movement-score-state prototype, not a complete anatomical or biomechanical digital twin, and it has not been clinically validated.
+
+## Project overview
+
+The project uses forearm IMU (S1), upper-arm IMU (S2) and glove (S5) measurements from the public REHAB dataset. It studies three connected components:
+
+1. **Multimodal assessment:** prediction of clinician-assigned ordinal scores for 27 retained upper-limb assessment movements.
+2. **Sensor integrity:** detection of controlled counterfactual sensor faults and injected signal manipulations.
+3. **Trust-controlled virtual state:** evaluation of how integrity risk, uncertainty, sensor disagreement and simulated freshness affect acceptance of movement-score updates.
+
+The project is human-centred in its intended clinical context: it is designed as decision-support research, not autonomous clinical decision-making. It does not claim to diagnose patients, prescribe treatment or replace a clinician.
+
+**Project name:** PRECOMMIT-TWIN is retained as a project identifier. No formal expansion of “PRECOMMIT” is claimed.
+
+## Research questions
+
+| RQ | Question |
+|---|---|
+| RQ1 — Multimodal assessment | Does combining forearm IMU, upper-arm IMU and glove information improve prediction compared with individual sensors and fusion baselines? |
+| RQ2 — Sensor and task contribution | How do sensor configuration and movement-specific modelling affect item-level prediction and aggregate-score estimation? |
+| RQ3 — Sensor integrity | How well can supervised and unsupervised methods detect counterfactual faults and injected signal manipulations at a controlled clean false-rejection rate? |
+| RQ4 — Trust-controlled state updates | How do integrity risk, uncertainty, disagreement and simulated freshness affect virtual-score-state update coverage and contamination? |
+
+## Current final-validation results (T3)
+
+T3 evaluated **5,994 movement observations** from **222 assessment folders** using five-fold StratifiedGroupKFold grouped by assessment folder. A verified patient-to-folder crosswalk was unavailable; these are **not patient-independent results**.
+
+### Movement-item classification
+
+| Model | Accuracy | Balanced accuracy | Macro-F1 | QWK |
+|---|---:|---:|---:|---:|
+| Movement-specific Extra Trees | **0.9212** | **0.9077** | **0.9078** | **0.9379** |
+| Forearm + glove (S1+S5) | 0.9087 | 0.8947 | 0.8950 | 0.9227 |
+| All three sensors | 0.9026 | 0.8873 | 0.8876 | 0.9178 |
+
+### Aggregate 27-item score estimation
+
+The retained 27-item sum ranges from 0–54; it is not the complete 33-item FMA-UE total.
+
+| Model | R² | RMSE | MAE |
+|---|---:|---:|---:|
+| Movement-specific Extra Trees | 0.9414 | 4.4013 | 3.9645 |
+| Forearm + glove (S1+S5) | **0.9565** | **3.7933** | **3.1153** |
+| All three sensors | 0.9474 | 4.1664 | 3.4988 |
+
+The best item classifier and best aggregate-score regressor differ. Three-sensor fusion did not outperform the two-sensor subset in these experiments; no claim that adding sensors always improves performance is made.
+
+### Counterfactual integrity detection
+
+At a validation-calibrated target clean false-rejection rate of 5%, HistGradientBoosting achieved ROC-AUC **0.8084**, average precision **0.8450**, observed clean FRR **0.0509**, cyber-manipulation recall **0.4626**, and cyber-manipulation false-acceptance rate **0.5374**. The detector therefore misses a substantial fraction of generated manipulations. These are controlled signal-level counterfactuals, not attacks observed on deployed sensors or networks.
+
+### Trust-controlled virtual-state updates
+
+For the combined 2-of-3 policy, update coverage was 0.9332 on clean observations, 0.7416 with one corrupted sensor, 0.4248 with two corrupted sensors, and 0.2082 with three corrupted sensors. Accepted-update contamination was 0.4468, 1.0000 and 1.0000 in the respective corrupted scenarios. The policy is not a guarantee of safe updates.
+
+Machine-readable metrics and experiment summaries are in [results/](results/README.md).
+
+## Repository structure
+
+- `notebooks/` — Colab experiment notebooks (T1, T2 and T3).
+- `scripts/` — source exports and supporting utilities.
+- `src/` and `tests/` — small reusable utilities and tests.
+- `configs/` — recorded experiment configurations.
+- `docs/` — methodology, dataset protocol, results, reproducibility and limitations.
+- `results/tables/` — aggregate metrics and literature comparison.
+- `results/experiment_logs/` — recorded run summaries.
+- `results/figures/` — visual summaries.
+- `data/` — dataset acquisition and handling notes only; raw data are not included.
+
+Run notebooks in numerical order: T1 baseline, T2 extended experiments, then T3 final validation. See [notebooks/README.md](notebooks/README.md), [docs/reproducibility.md](docs/reproducibility.md) and [docs/code-status.md](docs/code-status.md).
+
+## Dataset
+
+The project uses the public REHAB wearable-sensor dataset:
+
+- Dataset: [Science Data Bank, DOI 10.57760/sciencedb.37018](https://doi.org/10.57760/sciencedb.37018)
+- Data descriptor: [Nature Scientific Data, DOI 10.1038/s41597-026-07802-2](https://doi.org/10.1038/s41597-026-07802-2)
+
+Raw data, extracted arrays and patient-level records are intentionally excluded. Obtain the data from the provider and follow its access, licence and citation terms. See [data/README.md](data/README.md) and [docs/dataset-and-protocol.md](docs/dataset-and-protocol.md).
+
+## Important limitations
+
+- Grouping is by assessment folder, not verified patient identity.
+- The retained 27-item score is not the full 33-item FMA-UE.
+- No patient-independent generalisation or longitudinal recovery forecasting has been established.
+- Integrity manipulations are synthetic/counterfactual; real-world attack validation has not been performed.
+- The freshness flag is an oracle simulation, not cryptographic authentication.
+- The virtual state represents movement scores, not anatomical geometry or validated biomechanics.
+- Under multi-sensor corruption, accepted state updates can remain contaminated.
+- No prospective clinical evaluation or clinician-in-the-loop validation has been performed.
+
+See [limitations and future work](docs/limitations-and-future-work.md) before interpreting or extending the results.
+
+## Research comparison
+
+Selected related work is summarised in [docs/research-comparison-table.md](docs/research-comparison-table.md) and `results/tables/research_comparison.csv`. Published metrics come from different cohorts, tasks and validation protocols; they are contextual comparisons, not head-to-head benchmarks.
+
+## Citation
+
+See [CITATION.cff](CITATION.cff). If using this work, cite the repository and identify the notebook, experiment stage, dataset version and code revision used.
+
+## License
+
+The repository code and documentation are released under the MIT License. This does not relicense the external REHAB dataset; the dataset provider's terms apply independently.
