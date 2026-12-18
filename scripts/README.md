@@ -1,5 +1,7 @@
-# Script exports and utilities
+# Python scripts and source exports
 
-The main `.py` experiment exports correspond to the Colab notebooks and retain the original experiment logic and Google Colab assumptions. They are provided for code inspection, search and diffing; the notebooks are the recommended execution entry points.
+This directory is reserved for Python source exports and supporting utilities associated with the T1, T2 and T3 Colab experiments.
 
-Supporting utilities include run-manifest generation, log capture, repository validation and result-figure generation. The main notebook exports have not been independently validated outside Google Colab.
+The Colab notebooks under `notebooks/` are currently the experiment entry points. No standalone `.py` experiment exports or command-line utilities have been uploaded here yet. When adding code, keep the exported implementation traceable to its notebook and record the source notebook, experiment stage and tested environment.
+
+Do not describe a script as independently executable or validated outside Google Colab unless that behaviour has been checked.
