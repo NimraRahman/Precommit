@@ -2,58 +2,54 @@
 
 ## 1. Patient identity and validation
 
-The completed experiments use assessment-folder/sample grouping. The dataset contains 222 assessment folders from 120 people, but the project did not have a verified sample-to-patient crosswalk. If individuals have multiple assessment folders, the same person could occur in both training and test folds. Therefore, the current metrics do not establish patient-independent generalisation.
+The experiments group by assessment folder/sample ID, not verified patient identity. The dataset has 222 assessment folders from 120 people, but no verified sample-to-patient crosswalk was available. The same participant may therefore occur across folds. Current metrics do not establish patient-independent generalisation.
 
-**Future work:** obtain a provider-verified patient/visit mapping and rerun outer folds grouped by patient. Do not infer patient identity from folder numbers.
+**Next step:** obtain an authoritative provider crosswalk and rerun patient-grouped outer validation. Never infer patient identity from folder numbers.
 
 ## 2. Clinical score coverage
 
-The experiment retains 27 FMA-derived upper-limb assessment items. Their sum ranges from 0 to 54 and is not the complete 33-item FMA-UE.
+The model uses 27 retained FMA-derived assessment items with a sum from 0–54, not the full 33-item FMA-UE.
 
-**Future work:** establish score mapping and label completeness with dataset documentation and, if appropriate, a clinician/data-provider crosswalk before making full-scale FMA-UE claims.
+**Next step:** verify item mapping and score completeness before making full-scale FMA-UE claims.
 
 ## 3. No longitudinal recovery result
 
-Baseline-to-discharge forecasting was skipped because patient and visit records could not be linked reliably. The code does not have a valid recovery-prediction outcome for the present run.
+Baseline-to-discharge forecasting was skipped because visits could not be linked reliably.
 
-**Future work:** only attempt recovery forecasting once a verified mapping provides one unambiguous baseline and discharge record for each included participant. Use patient-grouped or nested patient-level validation.
+**Next step:** only run longitudinal forecasting with a verified patient/visit manifest and patient-level validation.
 
 ## 4. Counterfactual attack realism
 
-The integrity experiments inject controlled alterations into genuine processed rehabilitation movements. They do not use attacks captured from a deployed device, wireless channel, firmware stack or live clinical environment. Fault and cyber-attack labels are assigned by the experiment generator; the source dataset does not contain ground-truth attack labels.
+Integrity experiments inject controlled changes into processed sensor signals. They do not test real device compromise, malicious firmware, authenticated transport, packet-level replay or adversarial access to a live clinical system.
 
-**Future work:** test a broader severity range, sensor-specific fault signatures, low-amplitude and plausible false data, coordinated manipulation and temporal replay. If practical, add a controlled device/communication testbed with authenticated sequence numbers and timestamps.
+**Next step:** build a controlled, ethically approved hardware-in-the-loop testbed with documented threat models and realistic benign variation.
 
-## 5. Detector performance
+## 5. Detector limitations
 
-At the target 5% clean false-rejection rate, the final HistGradientBoosting model detects 46.26% of the injected cyber-attack observations; the corresponding false-acceptance rate is 53.74%. This is a major limitation. Average precision is measured on a matched clean/corrupted test set with approximately 50% positive prevalence and should not be interpreted as a deployment prevalence.
+At the selected 5% clean false-rejection operating point, the best T3 detector has cyber-manipulation recall of about 46.3% and false acceptance of about 53.7%. This is not adequate evidence of a robust defence.
 
-**Future work:** explore more robust cross-sensor and temporal integrity features, report attack-family-specific performance, test prevalence sensitivity and evaluate calibration under distribution shift. Do not present the current detector as adequate for clinical security.
+**Next step:** evaluate calibrated uncertainty, unseen manipulation families, temporal detection, sensor-specific fault models and prevalence-sensitive metrics.
 
-## 6. Freshness and authentication
+## 6. Virtual state is not a full digital twin
 
-The final state-update simulation uses an oracle stale flag for replay cases. It does not implement cryptographic authentication, packet nonces, sequence numbers, secure pairing or ZigBee/network replay protection.
+The present state represents movement-score estimates and update metadata. It does not model patient-specific anatomy, joint kinematics, muscle dynamics or a clinically validated longitudinal recovery trajectory.
 
-**Future work:** implement a separate controlled communication-layer prototype and distinguish the performance of cryptographic freshness checks from learned signal anomaly detection.
+**Next step:** develop an anatomically grounded patient-specific representation with validated biomechanical constraints, uncertainty propagation and clinician review. Any extension should preserve privacy, integrity and safe update semantics.
 
-## 7. Virtual state is not a full digital twin
+## 7. Trust-gate limitations
 
-The current virtual representation is a predicted movement-score state with a fixed prior used in the final simulation. It is not a persistent patient-specific anatomical, musculoskeletal or biomechanical model; it is not dynamically synchronised with a real patient in a clinical environment; and it is not validated for clinical decisions.
+The combined policy reduces update coverage and still accepts contaminated updates under multi-sensor corruption. The simulated freshness signal is an oracle, not cryptographic authentication.
 
-**Future work:** only with appropriate clinical collaboration and validated data, investigate persistent patient state, longitudinal synchronisation, biomechanical constraints, uncertainty calibration, clinician review and scenario simulation.
+**Next step:** evaluate correlated failures, compromised sensors, common-mode manipulation, cryptographic provenance and fail-safe review pathways.
 
-## 8. State-update contamination
+## 8. Clinical and human-centred validation
 
-The combined-trust 2-of-3 policy reduces update coverage. Under two- and three-sensor corruption, every accepted update in the evaluated scenarios remains contaminated. State shift can be larger than under no gate.
+No prospective clinical study, clinician-in-the-loop assessment, usability study or deployment safety case has been completed.
 
-**Future work:** assess sensor-specific admissibility rather than simple voting, evaluate whether valid modalities can be retained while an unreliable modality is excluded, and test legitimate clinical improvement during detector operation. Report both coverage and erroneous state change.
+**Next step:** involve rehabilitation clinicians and people with lived experience in defining meaningful outputs, review workflows, consent, accessibility and acceptable uncertainty.
 
 ## 9. Exercise transfer
 
-The exercise branch was not fully validated because one file contained millions of UTF-8 replacement markers. Automatic repair was refused because the numerical payload could also have been damaged. E8 was skipped.
+The recorded exercise-transfer experiment was skipped after strict validation detected a corrupted NPY file. No result should be inferred.
 
-**Future work:** reacquire a validated copy from the dataset provider and compare checksums/file sizes before repeating exercise-transfer experiments. Do not use partially recovered exercise data as if complete.
-
-## 10. Scope and claims
-
-The project is a research prototype. It is not a medical device, clinical decision-support system, deployed security product or validated digital twin. The work is intended to demonstrate a reproducible research investigation and expose limitations, not claim to solve rehabilitation cybersecurity.
+**Next step:** reacquire and independently validate the source file before rerunning transfer experiments.
