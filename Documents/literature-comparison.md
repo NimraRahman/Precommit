@@ -70,4 +70,4 @@ For the counterfactual integrity experiment, T3 reports ROC-AUC of 0.8084 at a v
 
 The current contribution is an exploratory integration of multimodal rehabilitation assessment, controlled sensor-integrity analysis and trust-aware virtual movement-score updates. It is not a clinically validated digital twin or a complete cybersecurity solution.
 
-See [research-comparison-table.md](research-comparison-table.md) and [results/tables/research_comparison.csv](../results/tables/research_comparison.csv) for the compact, machine-readable comparison.
+See [research-comparison-table.md](research-comparison-table.md) and [machine-readable comparison CSV](../Results/tables/research_comparison.csv) for the compact comparison.

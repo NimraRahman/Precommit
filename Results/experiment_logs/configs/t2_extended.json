@@ -11,9 +11,9 @@
   "patient_grouped_validation": "conditional_on_verified_patient_visit_manifest",
   "longitudinal_forecasting": "conditional_on_verified_patient_visit_manifest",
   "exercise_transfer": "skipped_due_to_exercise_file_integrity_failure",
-  "source_notebook": "notebooks/PRECOMMIT_TWIN_T2_EXTENDED_EXPERIMENTS.ipynb",
-  "source_script": "scripts/precommit_twin_t2_extended.py",
-  "source_script_status": "not_yet_uploaded",
+  "source_notebook": "Codes/PRECOMMIT TWIN - Experiments T2.ipynb",
+  "source_script": null,
+  "source_script_status": "not_uploaded",
   "notes": [
     "The eight-item panel is selected within each training fold; it is not a replication of the separate 2026 Zhou panel.",
     "Assessment and exercise labels represent different tasks and are not interchangeable.",

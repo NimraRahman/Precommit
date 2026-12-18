@@ -49,7 +49,7 @@ The retained 27-item sum ranges from 0–54; it is not the complete 33-item FMA-
 | Forearm + glove (S1+S5) | **0.9565** | **3.7933** | **3.1153** |
 | All three sensors | 0.9474 | 4.1664 | 3.4988 |
 
-The best item classifier and best aggregate-score regressor differ. Three-sensor fusion did not outperform the two-sensor subset in these experiments; no claim that adding sensors always improves performance is made.
+The best item classifier and best aggregate-score regressor differ. Three-sensor fusion did not outperform the two-sensor subset in these experiments.
 
 ### Counterfactual integrity detection
 
@@ -59,13 +59,34 @@ At a validation-calibrated target clean false-rejection rate of 5%, HistGradient
 
 For the combined 2-of-3 policy, update coverage was 0.9332 on clean observations, 0.7416 with one corrupted sensor, 0.4248 with two corrupted sensors, and 0.2082 with three corrupted sensors. Accepted-update contamination was 0.4468, 1.0000 and 1.0000 in the respective corrupted scenarios. The policy is not a guarantee of safe updates.
 
-Machine-readable metrics and experiment summaries are in [results/](results/README.md).
+Machine-readable metrics and experiment summaries are in [Results/](Results/README.md).
 
 ## Repository structure
 
-The repository follows the PRECOMMIT-specific experiment records are kept inside the corresponding project folders.
+The repository is organised into three main project folders:
 
-Run the notebooks in numerical order: T1 baseline, T2 extended experiments, then T3 final validation. See [notebooks/README.md](notebooks/README.md), [docs/reproducibility.md](docs/reproducibility.md) and [docs/code-status.md](docs/code-status.md). The notebooks are the current experiment entry points; Python exports have not yet been uploaded to `scripts/`.
+```text
+.
+├── Codes/
+│   ├── PRECOMMIT TWIN Baseline T1.ipynb
+│   ├── PRECOMMIT TWIN - Experiments T2.ipynb
+│   └── PRECOMMIT-TWIN T3 FINAL VALIDATION.ipynb
+├── Documents/
+│   ├── code-status.md
+│   ├── dataset-and-protocol.md
+│   ├── limitations-and-future-work.md
+│   ├── literature-comparison.md
+│   ├── methodology.md
+│   ├── reproducibility.md
+│   ├── research-comparison-table.md
+│   └── results.md
+└── Results/
+    ├── experiment_logs/
+    ├── figures/
+    └── tables/
+```
+
+Run the experiments in numerical order: [T1 baseline](<Codes/PRECOMMIT TWIN Baseline T1.ipynb>), [T2 extended experiments](<Codes/PRECOMMIT TWIN - Experiments T2.ipynb>), then [T3 final validation](<Codes/PRECOMMIT-TWIN T3 FINAL VALIDATION.ipynb>). See the [Documents index](Documents/README.md), [reproducibility guide](Documents/reproducibility.md) and [code status](Documents/code-status.md). The Codes folder currently contains the Colab notebooks; standalone Python package modules and tests have not been added.
 
 ## Dataset
 
@@ -74,24 +95,24 @@ The project uses the public REHAB wearable-sensor dataset:
 - Dataset: [Science Data Bank, DOI 10.57760/sciencedb.37018](https://doi.org/10.57760/sciencedb.37018)
 - Data descriptor: [Nature Scientific Data, DOI 10.1038/s41597-026-07802-2](https://doi.org/10.1038/s41597-026-07802-2)
 
-Raw data, extracted arrays and patient-level records are intentionally excluded. Obtain the data from the provider and follow its access, licence and citation terms. See [docs/dataset-and-protocol.md](docs/dataset-and-protocol.md).
+Raw data, extracted arrays and patient-level records are intentionally excluded. Obtain the data from the provider and follow its access, licence and citation terms. See [dataset and protocol](Documents/dataset-and-protocol.md).
 
 ## Important limitations
 
 - Grouping is by assessment folder, not verified patient identity.
 - The retained 27-item score is not the full 33-item FMA-UE.
 - No patient-independent generalisation or longitudinal recovery forecasting has been established.
-- Integrity manipulations are synthetic/counterfactual attacks.
+- Integrity manipulations are synthetic/counterfactual; real-world attack validation has not been performed.
 - The freshness flag is an oracle simulation, not cryptographic authentication.
-- The virtual state represents movement scores.
+- The virtual state represents movement scores, not anatomical geometry or validated biomechanics.
 - Under multi-sensor corruption, accepted state updates can remain contaminated.
 - No prospective clinical evaluation or clinician-in-the-loop validation has been performed.
 
-See [limitations and future work](docs/limitations-and-future-work.md) before interpreting or extending the results.
+See [limitations and future work](Documents/limitations-and-future-work.md) before interpreting or extending the results.
 
 ## Research comparison
 
-See the [literature discussion](docs/literature-comparison.md), [research comparison table](docs/research-comparison-table.md) and machine-readable [comparison CSV](results/tables/research_comparison.csv). Published metrics come from different cohorts, tasks and validation protocols; they are contextual comparisons, not head-to-head benchmarks.
+See the [literature discussion](Documents/literature-comparison.md), [research comparison table](Documents/research-comparison-table.md) and machine-readable [comparison CSV](Results/tables/research_comparison.csv). Published metrics come from different cohorts, tasks and validation protocols; they are contextual comparisons, not head-to-head benchmarks.
 
 ## Citation
 

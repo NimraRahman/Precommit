@@ -3,16 +3,16 @@
 ## Recommended execution order
 
 1. Obtain the REHAB dataset from Science Data Bank and review provider terms.
-2. Open the T1 Colab notebook and run the baseline pipeline.
-3. Run T2 for sensor ablations, counterfactual integrity and virtual-state policy experiments.
-4. Run T3 for the focused final validation.
+2. Open and run the [T1 baseline notebook](<../Codes/PRECOMMIT TWIN Baseline T1.ipynb>).
+3. Run the [T2 extended experiments notebook](<../Codes/PRECOMMIT TWIN - Experiments T2.ipynb>).
+4. Run the [T3 final validation notebook](<../Codes/PRECOMMIT-TWIN T3 FINAL VALIDATION.ipynb>).
 5. Preserve the console output, environment details, configuration and code revision for each run.
 
-See `notebooks/README.md` for the exact notebook names and `results/experiment_logs/configs/` for recorded experiment settings.
+The JSON configuration snapshots are in `Results/experiment_logs/configs/`.
 
 ## Environment and execution
 
-The primary experiment entry points were developed for Google Colab and Google Drive. They retain Colab-specific data acquisition and execution assumptions. The notebooks are the current execution references. Python source exports have not yet been uploaded to `scripts/`.
+The primary experiment entry points were developed for Google Colab and Google Drive. They retain Colab-specific data acquisition and execution assumptions. The notebooks in `Codes/` are the current execution references. Standalone Python source exports have not yet been added.
 
 The recorded runs used five-fold StratifiedGroupKFold grouped by assessment folder. Do not change the grouping or preprocessing and then report the resulting metrics as an exact reproduction.
 

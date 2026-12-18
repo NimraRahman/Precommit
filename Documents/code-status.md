@@ -14,8 +14,8 @@ T3 contains the focused final assessment comparison, supervised/unsupervised int
 
 ## Repository code layout
 
-The T1, T2 and T3 Colab notebooks are the current experiment entry points. The `scripts/` directory is reserved for Python exports and supporting utilities, but those source files have not yet been uploaded. The repository does not currently contain an implemented `src/` package, test suite or continuous-integration workflow.
+The `Codes/` directory contains the three Colab experiment notebooks and is the current experiment entry point. Standalone Python experiment exports, a reusable `src/` package, executable test suite and continuous-integration workflow have not been added to the repository.
 
-Configuration snapshots are stored under `results/experiment_logs/configs/`. They record experiment settings and scientific safeguards; they do not necessarily parameterise every notebook cell.
+Configuration snapshots are stored under `Results/experiment_logs/configs/`. They record experiment settings and scientific safeguards; they do not necessarily parameterise every notebook cell.
 
 Any future extraction or refactoring of notebook logic should be checked against the original functions using identical fixtures, followed by rerunning affected experiments and documenting numerical changes.

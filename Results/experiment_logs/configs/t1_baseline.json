@@ -9,9 +9,9 @@
   "deep_patience": 4,
   "deep_batch_size": 256,
   "primary_grouping": "assessment_folder_only",
-  "source_notebook": "notebooks/PRECOMMIT-TWIN BASELINE.ipynb",
-  "source_script": "scripts/precommit_twin_t1_baseline.py",
-  "source_script_status": "not_yet_uploaded",
+  "source_notebook": "Codes/PRECOMMIT TWIN Baseline T1.ipynb",
+  "source_script": null,
+  "source_script_status": "not_uploaded",
   "notes": [
     "Google Colab and Google Drive execution assumptions are retained.",
     "Folds are grouped by assessment folder because no verified patient crosswalk was supplied.",
