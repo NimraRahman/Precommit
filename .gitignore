@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Colab / notebook checkpoints
+.ipynb_checkpoints/
+
+# Raw and derived datasets
+*.rar
+*.mat
+*.npy
+*.npz
+data/raw/
+data/processed/
+patient_visit_manifest.csv
+
+# Model artifacts
+*.joblib
+*.pkl
+*.pt
+*.pth
+*.onnx
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
