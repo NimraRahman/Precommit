@@ -112,3 +112,5 @@ The overarching research questions and project map are available in the [Evidenc
 ## Reproducibility audit
 
 See the [PRECOMMIT-TWIN reproducibility audit](Documents/reproducibility-audit.md) alongside the existing [reproduction guide](Documents/reproducibility.md). The audit distinguishes folder-grouped cross-validation from patient-level generalisation and records the remaining environment, seed-repeat and sensor-robustness requirements.
+
+For each T-stage or follow-up experiment, retain a completed copy of the [run-manifest template](run-manifest.template.yaml) with the run outputs.
