@@ -98,3 +98,13 @@ See [CITATION.cff](CITATION.cff). If using this work, cite the repository and id
 ## License
 
 The repository code and documentation are released under the MIT License. This does not relicense the external REHAB dataset; the dataset provider's terms apply independently.
+
+## Relationship to the Evidence-Assured AI Cyber Defence Research Programme
+
+PRECOMMIT-TWIN contributes cross-domain experience to my wider research interest in **observation integrity, uncertainty and trustworthy state updates**. It investigates multimodal wearable-sensor assessment, controlled sensor manipulation and the effect of integrity and uncertainty signals on rehabilitation-oriented virtual movement-score updates.
+
+The connection to evidence-assured cyber defence is methodological: both settings raise the question of whether a system should trust an observation before updating an internal representation or making a downstream decision. PRECOMMIT-TWIN provides a sensor-integrity case study, not a host-telemetry security experiment.
+
+**Current boundary:** the work is an offline research prototype using controlled counterfactual sensor manipulations. The reported grouping is by assessment folder rather than verified patient identity; the virtual state is a movement-score state, not a complete anatomical or biomechanical digital twin; and the system has not been clinically validated. Its metrics do not establish cybersecurity detection performance.
+
+The overarching research questions and project map are available in the [Evidence-Assured AI Cyber Defence research programme](https://github.com/NimraRahman/NimraRahman/tree/main/research-programme).
