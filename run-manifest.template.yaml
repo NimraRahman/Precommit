@@ -1,0 +1,54 @@
+schema_version: "1.0"
+project: "PRECOMMIT-TWIN"
+stage: "TODO: T1 | T2 | T3"
+code:
+  git_commit: "TODO"
+  notebook: "TODO"
+  configuration_snapshot: "TODO"
+data:
+  dataset: "REHAB"
+  doi: "10.57760/sciencedb.37018"
+  dataset_release_or_archive_name: "TODO"
+  archive_md5_or_sha256: "TODO"
+  downloaded_at_utc: "TODO"
+  processed_manifest_sha256: "TODO"
+  observations: "TODO"
+  assessment_folders: "TODO"
+  grouping_variable: "assessment_folder"
+  verified_patient_crosswalk_available: "TODO: true | false"
+validation:
+  splitter: "StratifiedGroupKFold"
+  folds: 5
+  fold_assignment_hash: "TODO"
+  patient_independent_claim_supported: false
+  preprocessing_version: "TODO"
+randomness:
+  split_seed: "TODO"
+  model_seed: "TODO"
+  corruption_seed: "TODO"
+  independent_model_repetitions: "TODO"
+model:
+  sensor_configuration: "TODO"
+  feature_configuration: "TODO"
+  architecture_and_hyperparameters: {}
+  threshold_selection: "TODO: validation-only rule"
+integrity_tests:
+  perturbation_families: []
+  severity_levels: []
+  clean_false_rejection_target: "TODO"
+  multi_sensor_conditions: []
+environment:
+  runtime: "Google Colab or TODO"
+  python: "TODO"
+  hardware: "TODO"
+  package_versions_or_freeze_sha256: "TODO"
+outputs:
+  run_directory: "TODO"
+  metrics_files: []
+  logs: []
+  output_manifest_sha256: "TODO"
+statistics:
+  confidence_interval_method: "TODO"
+  resampling_unit: "TODO: do not assume assessment folders equal participants"
+known_deviations_or_warnings:
+  - "TODO: note skipped experiments, unavailable patient mapping, synthetic freshness or other limits"
