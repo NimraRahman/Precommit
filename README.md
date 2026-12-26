@@ -108,3 +108,7 @@ The connection to evidence-assured cyber defence is methodological: both setting
 **Current boundary:** the work is an offline research prototype using controlled counterfactual sensor manipulations. The reported grouping is by assessment folder rather than verified patient identity; the virtual state is a movement-score state, not a complete anatomical or biomechanical digital twin; and the system has not been clinically validated. Its metrics do not establish cybersecurity detection performance.
 
 The overarching research questions and project map are available in the [Evidence-Assured AI Cyber Defence research programme](https://github.com/NimraRahman/NimraRahman/tree/main/research-programme).
+
+## Reproducibility audit
+
+See the [PRECOMMIT-TWIN reproducibility audit](Documents/reproducibility-audit.md) alongside the existing [reproduction guide](Documents/reproducibility.md). The audit distinguishes folder-grouped cross-validation from patient-level generalisation and records the remaining environment, seed-repeat and sensor-robustness requirements.
